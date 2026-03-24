@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marlboro Team Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <header id="hero-section" class="hero panel">
+        <p class="eyebrow">Team Page</p>
+        <h1>Marlboro League Stat Tracker</h1>
+        <p>Single-team deep dive with season history, roster stats, and game log.</p>
+      </header>
+
+      <section id="controls-section" class="panel">
+        <div class="filters-row">
+          <label class="filter-control">
+            Season
+            <select id="team-page-season"></select>
+          </label>
+          <label class="filter-control">
+            Team
+            <select id="team-page-select"></select>
+          </label>
+          <div class="filter-actions">
+            <a class="button-link" href="standings.html">Back To Standings</a>
+            <a class="button-link" href="results.html">Results</a>
+            <a class="button-link" href="field-profile.html">Field Profiles</a>
+            <a class="button-link" href="directory.html">League Directory</a>
+            <a class="button-link" href="index.html">Home</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel public-selection-detail public-team-card-full">
+        <div class="panel-header">
+          <h2 id="team-page-title">Team Page</h2>
+        </div>
+        <p id="team-page-meta" class="note"></p>
+        <p id="team-page-division-meta" class="note"></p>
+        <div id="team-page-division-panel" class="leaderboard-table-wrap" hidden>
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Place</th>
+                <th>Team</th>
+                <th>Record</th>
+                <th>PCT</th>
+                <th>RF</th>
+                <th>RA</th>
+              </tr>
+            </thead>
+            <tbody id="team-page-division-body"></tbody>
+          </table>
+        </div>
+        <div id="team-page-summary" class="cards"></div>
+
+        <h4>Roster Stats</h4>
+        <div class="leaderboard-table-wrap">
+          <table class="leaderboard-table">
+            <thead id="team-page-roster-head">
+              <tr>
+                <th data-sort="playerName">Player</th>
+                <th data-sort="games">G</th>
+                <th data-sort="ab">AB</th>
+                <th data-sort="hits">H</th>
+                <th data-sort="singles">1B</th>
+                <th data-sort="doubles">2B</th>
+                <th data-sort="triples">3B</th>
+                <th data-sort="hr">HR</th>
+                <th data-sort="bb">BB</th>
+                <th data-sort="rbi">RBI</th>
+                <th data-sort="runs">R</th>
+                <th data-sort="avg">AVG</th>
+                <th data-sort="obp">OBP</th>
+                <th data-sort="slg">SLG</th>
+                <th data-sort="ops">OPS</th>
+              </tr>
+            </thead>
+            <tbody id="team-page-roster-body"></tbody>
+          </table>
+        </div>
+
+        <h4>Team Game Log</h4>
+        <div class="leaderboard-table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Season</th>
+                <th>Opponent</th>
+                <th>Result</th>
+                <th>Score</th>
+                <th>Field</th>
+              </tr>
+            </thead>
+            <tbody id="team-page-log-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

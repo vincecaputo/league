@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marlboro League Standings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <header id="hero-section" class="hero panel">
+        <p class="eyebrow">League Standings</p>
+        <h1>Marlboro League Stat Tracker</h1>
+        <p>Team rankings by scope. Click a team to open its team page.</p>
+      </header>
+
+      <section id="controls-section" class="panel">
+        <div class="filters-row">
+          <label class="filter-control">
+            Season
+            <select id="season-filter"></select>
+          </label>
+          <label class="filter-control">
+            Scope
+            <select id="scope-filter">
+              <option value="season">Selected Season</option>
+              <option value="all-time">All Time</option>
+            </select>
+          </label>
+          <div class="filter-actions">
+            <a class="button-link" href="index.html">Home</a>
+            <a class="button-link" href="leaderboard.html">Leaderboard</a>
+            <a class="button-link" href="results.html">Results</a>
+            <a class="button-link" href="field-profile.html">Field Profiles</a>
+            <a class="button-link" href="directory.html">League Directory</a>
+            <a id="admin-page-link" class="button-link" href="admin.html">Admin Page</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="standings-panel" class="panel">
+        <div class="panel-header">
+          <h2>Standings</h2>
+          <p id="standings-note" class="note"></p>
+        </div>
+        <div class="leaderboard-table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Team</th>
+                <th>G</th>
+                <th>W</th>
+                <th>L</th>
+                <th>T</th>
+                <th>PCT</th>
+                <th>RF</th>
+                <th>RA</th>
+              </tr>
+            </thead>
+            <tbody id="standings-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

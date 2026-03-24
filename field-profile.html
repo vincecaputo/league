@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marlboro Field Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <header id="hero-section" class="hero panel">
+        <p class="eyebrow">Field Profile</p>
+        <h1>Marlboro League Stat Tracker</h1>
+        <p>Relational field view with game history, teams, and player performance.</p>
+      </header>
+
+      <section id="controls-section" class="panel">
+        <div class="filters-row">
+          <label class="filter-control">
+            Season
+            <select id="season-filter"></select>
+          </label>
+          <label class="filter-control">
+            Field
+            <select id="field-page-select"></select>
+          </label>
+          <div class="filter-actions">
+            <a class="button-link" href="index.html">Home</a>
+            <a class="button-link" href="results.html">Results</a>
+            <a class="button-link" href="directory.html">League Directory</a>
+            <a id="admin-page-link" class="button-link" href="admin.html">Admin Page</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel public-selection-detail public-team-card-full">
+        <div class="panel-header">
+          <h2 id="field-page-title">Field Profile</h2>
+        </div>
+        <p id="field-page-meta" class="note"></p>
+        <div id="field-page-summary" class="cards"></div>
+
+        <h4>Games At This Field</h4>
+        <div class="leaderboard-table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Season</th>
+                <th>Home</th>
+                <th>Away</th>
+                <th>Score</th>
+                <th>Top Home</th>
+                <th>Top Away</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="field-page-log-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

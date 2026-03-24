@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marlboro League Stat Tracker - Directory Teams</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <header class="hero panel">
+        <p class="eyebrow">League Directory</p>
+        <h1>Marlboro League Stat Tracker - Teams</h1>
+        <p>Browse teams by season and open full team cards.</p>
+      </header>
+
+      <section class="panel">
+        <div class="filters-row">
+          <label class="filter-control">
+            Season
+            <select id="season-filter"></select>
+          </label>
+          <div class="filter-actions">
+            <a class="button-link" href="index.html">Home</a>
+            <a class="button-link" href="results.html">Results</a>
+            <a class="button-link" href="field-profile.html">Field Profiles</a>
+            <a class="button-link" href="directory.html">Directory Hub</a>
+            <a class="button-link" href="directory-players.html">Players</a>
+            <a class="button-link" href="directory-coaches.html">Coaches</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="public-directory-panel" class="panel">
+        <article id="teams-section">
+          <h3>Teams</h3>
+          <label class="filter-control public-search">
+            Search Teams
+            <input id="public-team-search" type="text" placeholder="Type team name..." />
+          </label>
+          <div class="leaderboard-table-wrap">
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>Team</th>
+                  <th>Year</th>
+                  <th>Draft Position</th>
+                </tr>
+              </thead>
+              <tbody id="public-teams-body"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <section id="public-team-selected" class="public-selection-detail public-team-card-full" hidden>
+          <div class="panel-header">
+            <h4 id="public-team-title">Team Card</h4>
+          </div>
+          <div class="filters-row">
+            <a id="public-team-page-link" class="button-link" href="team.html">Open Team Page</a>
+          </div>
+          <p id="public-team-meta" class="note"></p>
+          <div id="public-team-summary" class="cards"></div>
+          <h4>Team Season History</h4>
+          <div class="leaderboard-table-wrap">
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>Season</th>
+                  <th>Team</th>
+                  <th>Coach</th>
+                  <th>Record</th>
+                </tr>
+              </thead>
+              <tbody id="public-team-history-body"></tbody>
+            </table>
+          </div>
+          <h4>Roster Stats</h4>
+          <div class="leaderboard-table-wrap">
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>Player</th>
+                  <th>G</th>
+                  <th>AB</th>
+                  <th>H</th>
+                  <th>AVG</th>
+                  <th>OPS</th>
+                </tr>
+              </thead>
+              <tbody id="public-team-roster-body"></tbody>
+            </table>
+          </div>
+          <h4>Team Game Log</h4>
+          <div class="leaderboard-table-wrap">
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Season</th>
+                  <th>Opponent</th>
+                  <th>Result</th>
+                  <th>Score</th>
+                  <th>Field</th>
+                </tr>
+              </thead>
+              <tbody id="public-team-log-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <datalist id="players-datalist"></datalist>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

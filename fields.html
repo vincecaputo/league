@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marlboro League Stat Tracker - Fields</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="admin-gate" class="admin-gate">
+      <section class="admin-gate-card">
+        <h2>Admin Access Required</h2>
+        <p>Enter the passcode to access box score input and league management.</p>
+        <form id="admin-gate-form" class="admin-gate-form">
+          <input id="admin-passcode" type="password" placeholder="Passcode" required />
+          <button type="submit">Unlock</button>
+        </form>
+        <p id="admin-gate-error" class="error" aria-live="polite"></p>
+      </section>
+    </div>
+    <main class="layout">
+      <header id="hero-section" class="hero panel">
+        <p class="eyebrow">League Dashboard</p>
+        <h1>Marlboro League Stat Tracker - Fields</h1>
+        <p>Season-aware tracking for league stats, team rosters, coaches, and player splits.</p>
+      </header>
+
+      <section id="controls-section" class="panel">
+        <div class="filters-row">
+          <label class="filter-control">
+            Season
+            <select id="season-filter"></select>
+          </label>
+          <label class="filter-control">
+            Scope
+            <select id="scope-filter">
+              <option value="season">Selected Season</option>
+              <option value="all-time">All Time</option>
+            </select>
+          </label>
+          <div class="filter-actions">
+            <a class="button-link" href="index.html">Home</a>
+            <button id="toggle-input" type="button">Input Box Score</button>
+            <div id="manage-menu" class="manage-menu">
+              <button id="toggle-manage" type="button">Manage League Lists</button>
+              <div class="manage-menu-dropdown">
+                <a href="teams.html">Teams</a>
+                <a href="players.html">Players</a>
+                <a href="fields.html">Fields</a>
+                <a href="coaches.html">Coaches</a>
+                <a href="onboarding.html">Season Onboarding</a>
+              </div>
+            </div>
+            <a class="button-link" href="admin.html">Back To Admin</a>
+            <a id="admin-page-link" class="button-link" href="index.html">Public Dashboard</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="manage-panel" class="panel" hidden>
+        <div class="manage-switch">
+          <label class="filter-control">
+            Edit View
+            <select id="manage-page-select">
+              <option value="admin">All Admin Tools</option>
+              <option value="teams">Teams Only</option>
+              <option value="players">Players Only</option>
+              <option value="fields">Fields Only</option>
+              <option value="coaches">Coaches Only</option>
+              <option value="onboarding">Onboarding Only</option>
+            </select>
+          </label>
+        </div>
+        <div class="manage-grid">
+          <article id="teams-card" class="manage-card">
+            <h2>Teams</h2>
+            <form id="team-form" class="inline-form">
+              <label>
+                Team Name
+                <input id="new-team-name" type="text" required placeholder="Marlboro" />
+              </label>
+              <label>
+                Draft Position
+                <input id="new-team-draft" type="text" placeholder="1" />
+              </label>
+              <label>
+                Team Year
+                <input id="new-team-year" type="number" min="2020" step="1" placeholder="2026" />
+              </label>
+              <label>
+                Division
+                <select id="new-team-division">
+                  <option value="East">East</option>
+                  <option value="West">West</option>
+                  <option value="Central">Central</option>
+                  <option value="Unassigned" selected>Unassigned</option>
+                </select>
+              </label>
+              <label>
+                Coach
+                <select id="new-team-coach">
+                  <option value="" selected>Unassigned</option>
+                </select>
+              </label>
+              <button type="submit">Add Team</button>
+              <p id="team-form-error" class="error" aria-live="polite"></p>
+            </form>
+            <div id="teams-list" class="entity-list"></div>
+          </article>
+
+          <article id="players-card" class="manage-card">
+            <h2>Players</h2>
+            <form id="player-form" class="inline-form">
+              <label>
+                First Name
+                <input id="new-player-first" type="text" required placeholder="John" />
+              </label>
+              <label>
+                Last Name
+                <input id="new-player-last" type="text" required placeholder="Smith" />
+              </label>
+              <button type="submit">Add Player</button>
+              <p id="player-form-error" class="error" aria-live="polite"></p>
+            </form>
+            <div id="players-list" class="entity-list"></div>
+          </article>
+
+          <article id="coaches-card" class="manage-card">
+            <h2>Coaches</h2>
+            <form id="coach-form" class="inline-form">
+              <label>
+                First Name
+                <input id="new-coach-first" type="text" required placeholder="Jane" />
+              </label>
+              <label>
+                Last Name
+                <input id="new-coach-last" type="text" required placeholder="Doe" />
+              </label>
+              <button type="submit">Add Coach</button>
+              <p id="coach-form-error" class="error" aria-live="polite"></p>
+            </form>
+            <div id="coaches-list" class="entity-list"></div>
+          </article>
+
+          <article id="fields-card" class="manage-card">
+            <h2>Fields</h2>
+            <form id="field-form" class="inline-form">
+              <label>
+                Field Name
+                <input id="new-field-name" type="text" required placeholder="Field 2" />
+              </label>
+              <label>
+                Infield Size
+                <select id="new-field-infield" required>
+                  <option value="Big">Big</option>
+                  <option value="Small">Small</option>
+                </select>
+              </label>
+              <label>
+                Fence
+                <select id="new-field-fence" required>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </label>
+              <button type="submit">Add Field</button>
+              <p id="field-form-error" class="error" aria-live="polite"></p>
+            </form>
+            <div id="fields-list" class="entity-list"></div>
+          </article>
+
+          <article id="onboarding-card" class="manage-card">
+            <h2>Season Onboarding</h2>
+            <form id="season-form" class="inline-form">
+              <label>
+                Add Season Year
+                <input id="new-season-year" type="number" min="2020" step="1" placeholder="2027" />
+              </label>
+              <button type="submit">Add Season</button>
+              <p id="season-form-error" class="error" aria-live="polite"></p>
+            </form>
+            <div class="onboard-grid">
+              <label>
+                Onboarding Season
+                <select id="onboarding-season-select"></select>
+              </label>
+              <button id="delete-season-btn" type="button" class="remove-entity">Delete Selected Season</button>
+            </div>
+            <h3>Assign Coaches To Teams</h3>
+            <div class="leaderboard-table-wrap">
+              <table class="leaderboard-table">
+                <thead>
+                  <tr>
+                    <th>Team</th>
+                    <th>Coach</th>
+                  </tr>
+                </thead>
+                <tbody id="team-coach-body"></tbody>
+              </table>
+            </div>
+            <div class="form-actions">
+              <button id="save-coach-assignments" type="button">Save Coach Assignments</button>
+            </div>
+            <h3>Draft Board Player Assignment</h3>
+            <div class="onboard-grid">
+              <label>
+                Round
+                <select id="draft-round-select"></select>
+              </label>
+            </div>
+            <p class="note">Teams load by team draft position. Select the round, type player names, and save that round.</p>
+            <div class="leaderboard-table-wrap">
+              <table class="leaderboard-table">
+                <thead>
+                  <tr>
+                    <th>Team</th>
+                    <th>Pick</th>
+                    <th>Player</th>
+                    <th>Overall</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="draft-board-body"></tbody>
+              </table>
+            </div>
+            <div class="form-actions">
+              <button id="save-draft-board" type="button">Save Draft Board Round</button>
+              <p id="draft-board-error" class="error" aria-live="polite"></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="input-panel" class="panel" hidden>
+        <h2>Game Box Score Input</h2>
+        <form id="game-form" class="game-form">
+          <div class="meta-grid">
+            <label>
+              Date
+              <input type="date" name="date" required />
+            </label>
+            <label>
+              Home
+              <select id="team-a-select" name="teamAId" required></select>
+            </label>
+            <label>
+              Away
+              <select id="team-b-select" name="teamBId" required></select>
+            </label>
+            <label>
+              Home Score
+              <input type="number" name="scoreA" min="0" step="1" required />
+            </label>
+            <label>
+              Away Score
+              <input type="number" name="scoreB" min="0" step="1" required />
+            </label>
+            <label>
+              Field
+              <select id="field-select" name="fieldName" required></select>
+            </label>
+          </div>
+
+          <div class="lineups-grid">
+            <article class="team-box">
+              <div class="team-box-header">
+                <h3 id="team-a-title">Home Lineup</h3>
+                <button id="add-team-a-row" type="button">Add Home Player</button>
+              </div>
+              <div id="team-a-rows" class="lineup-list"></div>
+            </article>
+
+            <article class="team-box">
+              <div class="team-box-header">
+                <h3 id="team-b-title">Away Lineup</h3>
+                <button id="add-team-b-row" type="button">Add Away Player</button>
+              </div>
+              <div id="team-b-rows" class="lineup-list"></div>
+            </article>
+          </div>
+
+          <div class="form-actions">
+            <button id="save-game-btn" type="submit">Save Game</button>
+            <button id="cancel-edit-btn" type="button" hidden>Cancel Edit</button>
+            <p id="form-error" class="error" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <section id="games-panel" class="panel">
+        <div class="panel-header">
+          <h2>Saved Games</h2>
+          <p class="note">Edit or delete previously entered games.</p>
+        </div>
+        <div class="leaderboard-table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Matchup</th>
+                <th>Score</th>
+                <th>Field</th>
+                <th>Players</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="games-log-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="summary-panel" class="panel">
+        <div id="summary-cards" class="cards"></div>
+      </section>
+
+      <section id="leaderboard-panel" class="panel">
+        <div class="panel-header">
+          <h2>League Leaderboard</h2>
+          <p id="leaderboard-note" class="note"></p>
+        </div>
+        <div class="leaderboard-table-wrap">
+          <table class="leaderboard-table">
+            <thead id="leaderboard-head">
+              <tr>
+                <th data-sort="fullName">Player</th>
+                <th data-sort="teams">Tm</th>
+                <th data-sort="games">G</th>
+                <th data-sort="ab">AB</th>
+                <th data-sort="hits">H</th>
+                <th data-sort="singles">1B</th>
+                <th data-sort="doubles">2B</th>
+                <th data-sort="triples">3B</th>
+                <th data-sort="hr">HR</th>
+                <th data-sort="bb">BB</th>
+                <th data-sort="rbi">RBI</th>
+                <th data-sort="runs">R</th>
+                <th data-sort="avg">AVG</th>
+                <th data-sort="obp">OBP</th>
+                <th data-sort="slg">SLG</th>
+                <th data-sort="ops">OPS</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="player-panel" hidden>
+        <div class="panel-header">
+          <h2 id="player-title">Player Details</h2>
+          <button id="close-player" type="button">Back To League</button>
+        </div>
+        <div class="player-meta" id="player-meta"></div>
+        <label class="filter-control">
+          Player View
+          <select id="player-split-toggle">
+            <option value="season">Current Season</option>
+            <option value="all-time">All Time</option>
+            <option value="splits">Season Splits</option>
+          </select>
+        </label>
+        <div id="player-summary-cards" class="cards"></div>
+        <div class="leaderboard-table-wrap" id="player-split-wrap" hidden>
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Season</th>
+                <th>Team</th>
+                <th>Draft</th>
+                <th>Record</th>
+                <th>G</th>
+                <th>AB</th>
+                <th>H</th>
+                <th>AVG</th>
+                <th>OPS</th>
+              </tr>
+            </thead>
+            <tbody id="player-split-body"></tbody>
+          </table>
+        </div>
+        <h3>Individual Game Log</h3>
+        <div class="leaderboard-table-wrap">
+          <table class="leaderboard-table player-log-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Tm</th>
+                <th>Matchup</th>
+                <th>Field</th>
+                <th>AB</th>
+                <th>H</th>
+                <th>1B</th>
+                <th>2B</th>
+                <th>3B</th>
+                <th>HR</th>
+                <th>BB</th>
+                <th>RBI</th>
+                <th>R</th>
+                <th>AVG</th>
+                <th>OBP</th>
+                <th>SLG</th>
+                <th>OPS</th>
+              </tr>
+            </thead>
+            <tbody id="player-log-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="coach-panel" hidden>
+        <div class="panel-header">
+          <h2 id="coach-title">Coach Details</h2>
+          <button id="close-coach" type="button">Back To League</button>
+        </div>
+        <div id="coach-summary-cards" class="cards"></div>
+        <label class="filter-control">
+          Coach View
+          <select id="coach-view-toggle">
+            <option value="season">Current Season</option>
+            <option value="all-time">All Time</option>
+            <option value="splits">Season Splits</option>
+          </select>
+        </label>
+        <div id="coach-split-wrap" class="leaderboard-table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Season</th>
+                <th>Team</th>
+                <th>Record</th>
+              </tr>
+            </thead>
+            <tbody id="coach-season-body"></tbody>
+          </table>
+        </div>
+      </section>
+      <datalist id="players-datalist"></datalist>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
